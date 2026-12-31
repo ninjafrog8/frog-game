@@ -1,0 +1,717 @@
+[gd_scene load_steps=12 format=2]
+
+[ext_resource path="res://Frog/PlayerScript.gd" type="Script" id=1]
+[ext_resource path="res://Frog/Frog_Animations.png" type="Texture" id=2]
+
+[sub_resource type="RectangleShape2D" id=1]
+extents = Vector2( 10, 25 )
+
+[sub_resource type="Animation" id=3]
+resource_name = "Idle"
+length = 0.7
+loop = true
+step = 0.35
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.35 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 0, 1 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../../Contact/CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.35 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ Vector2( 1, 9 ), Vector2( 1, 9 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../../Contact/CollisionShape2D:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.35 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 50.0, 55.0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("..:rotation_degrees")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.35 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 0.0, 0.0 ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.35 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ Vector2( 7, 3 ), Vector2( 7, 3 ) ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:rotation_degrees")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.35 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 0.0 ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("../../../Physics:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.35 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 8.5 ), Vector2( 1, 8.5 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("../../../RayCasts_Center:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 0.35 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 10 ), Vector2( 1, 10 ) ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("../../../FrogCenter:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 0.35 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ Vector2( 1, 8 ), Vector2( 1, 8 ) ]
+}
+
+[sub_resource type="Animation" id=6]
+resource_name = "Jump"
+length = 0.3
+step = 0.075
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.075, 0.225 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ 7, 8, 9 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../../Contact/CollisionShape2D:rotation_degrees")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.075, 0.225 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ 50.0, 50.0, 50.0 ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../../Contact/CollisionShape2D:position")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.075, 0.225 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 1, 6 ), Vector2( 1, 3 ), Vector2( 1, 3 ) ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("..:rotation_degrees")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.225 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 0.0, 0.0 ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.075, 0.225 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 7, 3 ), Vector2( 4, 3 ), Vector2( 1, 3 ) ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("../../../Physics:position")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.075, 0.225, 0.3 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 1, 5.5 ), Vector2( 1, 2.5 ), Vector2( 1, 2.5 ), Vector2( 1, 2.5 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("../../../RayCasts_Center:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.075, 0.225 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 7 ), Vector2( 1, 4 ), Vector2( 1, 4 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("../../../FrogCenter:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 0.075, 0.225 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 1, 5 ), Vector2( 1, 2 ), Vector2( 1, 2 ) ]
+}
+
+[sub_resource type="Animation" id=8]
+resource_name = "Jump (copy)"
+length = 0.15
+step = 0.05
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ 7, 8, 9 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../../../Physics:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 2, 5.5 ), Vector2( 5, 2.5 ), Vector2( 8, 2.5 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../../Contact/CollisionShape2D:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ 50.0, 50.0, 50.0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("../../Contact/CollisionShape2D:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.05, 0.1 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 2, 6 ), Vector2( 5, 3 ), Vector2( 8, 3 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("..:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ 0.0, 0.0 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:offset")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 1,
+"values": [ Vector2( 8, 3 ), Vector2( 8, 3 ) ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath(".:rotation_degrees")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.1 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 0.0 ]
+}
+
+[sub_resource type="Animation" id=4]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../../Contact/CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 2, 8.5 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../../Contact/CollisionShape2D:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 55.0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("../../../Physics:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 2, 8.5 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:offset")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 8, 0 ) ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath("..:rotation_degrees")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ 0.0 ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("../..:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1, 8 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("..:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 0, -3 ) ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("../../../RayCasts_Center:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1, 8 ) ]
+}
+tracks/9/type = "value"
+tracks/9/path = NodePath("../../../FrogCenter:position")
+tracks/9/interp = 1
+tracks/9/loop_wrap = true
+tracks/9/imported = false
+tracks/9/enabled = true
+tracks/9/keys = {
+"times": PoolRealArray( 0 ),
+"transitions": PoolRealArray( 1 ),
+"update": 0,
+"values": [ Vector2( 1, 5 ) ]
+}
+
+[sub_resource type="Animation" id=5]
+resource_name = "Run"
+length = 0.7
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 5, 6, 6, 7, 8, 9, 9 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../../Contact/CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 1, 8.5 ), Vector2( 1, 9 ), Vector2( 1, 9 ), Vector2( 1, 6 ), Vector2( 1, 2.5 ), Vector2( 1, 2.5 ), Vector2( 2, 2.5 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../../Contact/CollisionShape2D:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 45.0, 55.0, 55.0, 50.0, 50.0, 55.0, 65.0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath(".:offset")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 7, 3 ), Vector2( 8, 3 ), Vector2( 8, 3 ), Vector2( 7, 3 ), Vector2( 4, 3 ), Vector2( 0, 3 ), Vector2( 0, 3 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath("..:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 0.0, 0.0, 10.0, 20.0 ]
+}
+tracks/5/type = "value"
+tracks/5/path = NodePath(".:rotation_degrees")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/keys = {
+"times": PoolRealArray( 0, 0.6 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ 0.0, 0.0 ]
+}
+tracks/6/type = "value"
+tracks/6/path = NodePath("../../../Physics:position")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/keys = {
+"times": PoolRealArray( 0, 0.6 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 8.5 ), Vector2( 1, 8.5 ) ]
+}
+tracks/7/type = "value"
+tracks/7/path = NodePath("../../../RayCasts_Center:position")
+tracks/7/interp = 1
+tracks/7/loop_wrap = true
+tracks/7/imported = false
+tracks/7/enabled = true
+tracks/7/keys = {
+"times": PoolRealArray( 0, 0.6 ),
+"transitions": PoolRealArray( 1, 1 ),
+"update": 0,
+"values": [ Vector2( 1, 10 ), Vector2( 1, 10 ) ]
+}
+tracks/8/type = "value"
+tracks/8/path = NodePath("../../../FrogCenter:position")
+tracks/8/interp = 1
+tracks/8/loop_wrap = true
+tracks/8/imported = false
+tracks/8/enabled = true
+tracks/8/keys = {
+"times": PoolRealArray( 0, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 1, 8 ), Vector2( 1, 8 ), Vector2( 1, 5 ), Vector2( 1, 1 ), Vector2( 1, 1 ), Vector2( 1, 1 ) ]
+}
+
+[sub_resource type="Animation" id=7]
+resource_name = "Run (old)"
+length = 0.7
+loop = true
+tracks/0/type = "value"
+tracks/0/path = NodePath(".:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 5, 6, 6, 7, 8, 9, 9 ]
+}
+tracks/1/type = "value"
+tracks/1/path = NodePath("../../Contact/CollisionShape2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 2, 8.5 ), Vector2( 1, 9 ), Vector2( 1, 9 ), Vector2( 2, 6 ), Vector2( 5, 3 ), Vector2( 8, 4 ), Vector2( 8, 4.5 ) ]
+}
+tracks/2/type = "value"
+tracks/2/path = NodePath("../../Contact/CollisionShape2D:rotation_degrees")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ 45.0, 55.0, 55.0, 50.0, 50.0, 55.0, 65.0 ]
+}
+tracks/3/type = "value"
+tracks/3/path = NodePath("../../../Physics:position")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/keys = {
+"times": PoolRealArray( 0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1, 1, 1, 1, 1 ),
+"update": 1,
+"values": [ Vector2( 2, 8.5 ), Vector2( 1, 8.5 ), Vector2( 1, 8.5 ), Vector2( 2, 8.5 ), Vector2( 5, 8.5 ), Vector2( 8, 8.5 ), Vector2( 8, 8.5 ) ]
+}
+tracks/4/type = "value"
+tracks/4/path = NodePath(".:rotation_degrees")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/keys = {
+"times": PoolRealArray( 0, 0.5, 0.6 ),
+"transitions": PoolRealArray( 1, 1, 1 ),
+"update": 1,
+"values": [ 0.0, 10.0, 20.0 ]
+}
+
+[sub_resource type="CapsuleShape2D" id=2]
+
+[sub_resource type="CircleShape2D" id=10]
+
+[node name="Player" type="Node2D"]
+
+[node name="FrogKinematicBody" type="KinematicBody2D" parent="."]
+collision_mask = 2
+script = ExtResource( 1 )
+
+[node name="Physics" type="CollisionShape2D" parent="FrogKinematicBody"]
+position = Vector2( 2, 8.5 )
+scale = Vector2( 0.8, 0.3 )
+shape = SubResource( 1 )
+
+[node name="Camera2D" type="Camera2D" parent="FrogKinematicBody"]
+current = true
+zoom = Vector2( 0.2, 0.2 )
+smoothing_enabled = true
+smoothing_speed = 7.0
+
+[node name="Position2D" type="Position2D" parent="FrogKinematicBody"]
+position = Vector2( 1, 8 )
+
+[node name="Position2D" type="Position2D" parent="FrogKinematicBody/Position2D"]
+position = Vector2( 0, -3 )
+
+[node name="Sprite" type="Sprite" parent="FrogKinematicBody/Position2D/Position2D"]
+position = Vector2( -1, -8 )
+texture = ExtResource( 2 )
+offset = Vector2( 8, 0 )
+hframes = 5
+vframes = 2
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FrogKinematicBody/Position2D"]
+root_node = NodePath("../Position2D/Sprite")
+anims/Idle = SubResource( 3 )
+anims/Jump = SubResource( 6 )
+"anims/Jump (copy)" = SubResource( 8 )
+anims/RESET = SubResource( 4 )
+anims/Run = SubResource( 5 )
+"anims/Run (old)" = SubResource( 7 )
+
+[node name="Contact" type="Area2D" parent="FrogKinematicBody/Position2D"]
+position = Vector2( -1, -8 )
+collision_layer = 8
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FrogKinematicBody/Position2D/Contact"]
+position = Vector2( 2, 8.5 )
+rotation = 0.959931
+scale = Vector2( 0.4, 0.45 )
+shape = SubResource( 2 )
+
+[node name="RayCasts_Center" type="Position2D" parent="FrogKinematicBody"]
+position = Vector2( 1, 8 )
+
+[node name="Forward" type="RayCast2D" parent="FrogKinematicBody/RayCasts_Center"]
+enabled = true
+cast_to = Vector2( 10, 0 )
+collision_mask = 2
+
+[node name="Forward2" type="RayCast2D" parent="FrogKinematicBody/RayCasts_Center"]
+enabled = true
+cast_to = Vector2( 10, 5 )
+collision_mask = 2
+
+[node name="Down" type="RayCast2D" parent="FrogKinematicBody/RayCasts_Center"]
+enabled = true
+cast_to = Vector2( 0, 5 )
+collision_mask = 2
+
+[node name="ForwardVault" type="RayCast2D" parent="FrogKinematicBody/RayCasts_Center"]
+position = Vector2( 4, -15 )
+enabled = true
+cast_to = Vector2( 15, 20 )
+collision_mask = 2
+
+[node name="FrogCenter" type="Position2D" parent="FrogKinematicBody"]
+position = Vector2( 1, 5 )
+
+[node name="Trajectory" type="Position2D" parent="FrogKinematicBody/FrogCenter"]
+position = Vector2( -1, -8 )
+z_index = -1
+
+[node name="TestTrajectory" type="KinematicBody2D" parent="FrogKinematicBody/FrogCenter/Trajectory"]
+z_index = -1
+collision_layer = 4
+collision_mask = 2
+
+[node name="_TestCollision" type="CollisionShape2D" parent="FrogKinematicBody/FrogCenter/Trajectory/TestTrajectory"]
+scale = Vector2( 0.1, 0.1 )
+shape = SubResource( 10 )
+disabled = true
+
+[node name="TestCollision" type="CollisionShape2D" parent="FrogKinematicBody/FrogCenter/Trajectory/TestTrajectory"]
+position = Vector2( 1, 8.5 )
+scale = Vector2( 0.8, 0.3 )
+shape = SubResource( 1 )
+disabled = true
+
+[node name="PointInstances" type="Position2D" parent="FrogKinematicBody/FrogCenter/Trajectory"]
+
+[connection signal="body_entered" from="FrogKinematicBody/Position2D/Contact" to="FrogKinematicBody" method="_on_Contact_body_entered"]
